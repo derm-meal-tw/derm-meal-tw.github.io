@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>訂餐系統</title>
+<meta name="description" content="點連結即可訂餐，並隨時查看訂購名單。">
+<meta property="og:title" content="訂餐系統">
+<meta property="og:description" content="點連結即可訂餐，並隨時查看訂購名單。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  #frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #msg { font: 16px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; color: #74716a; text-align: center; padding: 48px 24px; }
+</style>
+</head>
+<body>
+<div id="msg">載入中…</div>
+<script>
+  /*
+    訂餐系統：外層頁面
+    只做一件事：把 Google Apps Script 的訂餐頁面顯示在這個網址底下。
+    換部署時，只要改下面這一行（貼上 Apps Script「網頁應用程式」的 /exec 網址）。
+  */
+  var APP_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+
+  var msg = document.getElementById('msg');
+  if (APP_URL.indexOf('https://script.google.com/') !== 0) {
+    msg.textContent = '訂餐系統尚未設定完成。';
+  } else {
+    var f = document.createElement('iframe');
+    f.id = 'frame';
+    f.title = '訂餐系統';
+    f.allow = 'clipboard-write';
+    f.src = APP_URL + location.search;   // 把 ?e=活動ID 傳給訂餐頁
+    f.onload = function () { msg.style.display = 'none'; };
+    document.body.appendChild(f);
+  }
+</script>
+<noscript><div id="msg">請開啟 JavaScript 後再試一次。</div></noscript>
+</body>
+</html>
